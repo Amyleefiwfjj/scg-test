@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>좌표 확인기</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 3rem;
+            color: white;
+            background: #111;
+            height: 300vh;
+            /* 스크롤 가능하게 */
+        }
+
+        div {
+            position: fixed;
+            /* 항상 화면에 고정 */
+            top: 1rem;
+            left: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="coords">
+        ScreenX: 0, ScreenY: 0
+    </div>
+
+    <script>
+        const coordsDiv = document.getElementById('coords');
+        document.addEventListener('mousemove', (e) => {
+            // window.open의 left/top에 대응하는 것은 screenX/Y 입니다.
+            coordsDiv.textContent = `ScreenX: ${e.screenX}, ScreenY: ${e.screenY}`;
+        });
+    </script>
+</body>
+
+</html>
